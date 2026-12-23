@@ -188,7 +188,7 @@ func _on_interact_pressed() -> void:
 	if _nearby_objects.is_empty():
 		return
 
-	var target := _nearby_objects.back()
+		var target: Node = _nearby_objects.back()
 	match target.object_id:
 		"diary":
 			_show_dialogue([
