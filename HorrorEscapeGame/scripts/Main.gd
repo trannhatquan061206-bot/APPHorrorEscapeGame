@@ -34,6 +34,8 @@ func _ready() -> void:
 	_setup_interactables()
 	_setup_touch_controls()
 	_setup_keypad()
+	if not OS.has_feature("mobile"):
+		$HUD/Controls/DPad.visible = false
 
 	player.stepped.connect(func(): audio.play_step())
 	dialogue_panel.visible = false
