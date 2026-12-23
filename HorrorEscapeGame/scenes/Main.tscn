@@ -1,0 +1,390 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/Main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://scenes/Player.tscn" id="2_player"]
+[ext_resource type="Script" path="res://scripts/AudioSynth.gd" id="3_audio"]
+[ext_resource type="Script" path="res://scripts/Interactable.gd" id="4_inter"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_h"]
+size = Vector2(272, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_v"]
+size = Vector2(16, 160)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_diary"]
+size = Vector2(20, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_painting"]
+size = Vector2(26, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_safe"]
+size = Vector2(24, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_door"]
+size = Vector2(26, 24)
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_main")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+z_index = -20
+offset_right = 320.0
+offset_bottom = 180.0
+color = Color(0.03, 0.03, 0.05, 1)
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(0.06, 0.06, 0.09, 1)
+
+[node name="RoomVisuals" type="Node2D" parent="."]
+
+[node name="Walls" type="StaticBody2D" parent="."]
+
+[node name="TopWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(160, 18)
+shape = SubResource("RectangleShape2D_wall_h")
+
+[node name="BottomWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(160, 162)
+shape = SubResource("RectangleShape2D_wall_h")
+
+[node name="LeftWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(24, 90)
+shape = SubResource("RectangleShape2D_wall_v")
+
+[node name="RightWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(296, 90)
+shape = SubResource("RectangleShape2D_wall_v")
+
+[node name="Interactables" type="Node2D" parent="."]
+
+[node name="Diary" type="Area2D" parent="Interactables"]
+position = Vector2(76, 120)
+script = ExtResource("4_inter")
+object_id = "diary"
+prompt_text = "Đọc nhật ký"
+
+[node name="Sprite2D" type="Sprite2D" parent="Interactables/Diary"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Diary"]
+shape = SubResource("RectangleShape2D_diary")
+
+[node name="Painting" type="Area2D" parent="Interactables"]
+position = Vector2(124, 24)
+script = ExtResource("4_inter")
+object_id = "painting"
+prompt_text = "Xem tranh"
+
+[node name="Sprite2D" type="Sprite2D" parent="Interactables/Painting"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Painting"]
+position = Vector2(0, 8)
+shape = SubResource("RectangleShape2D_painting")
+
+[node name="Safe" type="Area2D" parent="Interactables"]
+position = Vector2(262, 42)
+script = ExtResource("4_inter")
+object_id = "safe"
+prompt_text = "Mở két sắt"
+
+[node name="Sprite2D" type="Sprite2D" parent="Interactables/Safe"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Safe"]
+shape = SubResource("RectangleShape2D_safe")
+
+[node name="Door" type="Area2D" parent="Interactables"]
+position = Vector2(198, 22)
+script = ExtResource("4_inter")
+object_id = "door"
+prompt_text = "Mở cửa"
+
+[node name="Sprite2D" type="Sprite2D" parent="Interactables/Door"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Door"]
+position = Vector2(0, 10)
+shape = SubResource("RectangleShape2D_door")
+
+[node name="DoorLight" type="PointLight2D" parent="."]
+position = Vector2(198, 28)
+color = Color(0.85, 0.12, 0.15, 1)
+energy = 0.6
+texture_scale = 0.7
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(160, 102)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(160, 90)
+
+[node name="AudioSynth" type="Node" parent="."]
+script = ExtResource("3_audio")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="TopBar" type="PanelContainer" parent="HUD"]
+offset_left = 6.0
+offset_top = 4.0
+offset_right = 314.0
+offset_bottom = 22.0
+
+[node name="ObjectiveLabel" type="Label" parent="HUD/TopBar"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+text = "Mục tiêu: Tìm manh mối thoát khỏi Phòng 404"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Controls" type="Control" parent="HUD"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="DPad" type="Control" parent="HUD/Controls"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = -68.0
+offset_right = 76.0
+offset_bottom = -4.0
+grow_vertical = 0
+
+[node name="Up" type="Button" parent="HUD/Controls/DPad"]
+modulate = Color(1, 1, 1, 0.7)
+layout_mode = 0
+offset_left = 22.0
+offset_right = 44.0
+offset_bottom = 20.0
+theme_override_font_sizes/font_size = 9
+text = "▲"
+
+[node name="Down" type="Button" parent="HUD/Controls/DPad"]
+modulate = Color(1, 1, 1, 0.7)
+layout_mode = 0
+offset_left = 22.0
+offset_top = 42.0
+offset_right = 44.0
+offset_bottom = 62.0
+theme_override_font_sizes/font_size = 9
+text = "▼"
+
+[node name="Left" type="Button" parent="HUD/Controls/DPad"]
+modulate = Color(1, 1, 1, 0.7)
+layout_mode = 0
+offset_top = 21.0
+offset_right = 22.0
+offset_bottom = 41.0
+theme_override_font_sizes/font_size = 9
+text = "◀"
+
+[node name="Right" type="Button" parent="HUD/Controls/DPad"]
+modulate = Color(1, 1, 1, 0.7)
+layout_mode = 0
+offset_left = 44.0
+offset_top = 21.0
+offset_right = 66.0
+offset_bottom = 41.0
+theme_override_font_sizes/font_size = 9
+text = "▶"
+
+[node name="InteractBtn" type="Button" parent="HUD/Controls"]
+modulate = Color(1, 1, 1, 0.85)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -74.0
+offset_top = -36.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 8
+text = "Kiểm tra"
+
+[node name="DialoguePanel" type="PanelContainer" parent="HUD"]
+visible = false
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 82.0
+offset_top = -52.0
+offset_right = -82.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Margin" type="MarginContainer" parent="HUD/DialoguePanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 4
+
+[node name="DialogueLabel" type="Label" parent="HUD/DialoguePanel/Margin"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+text = "..."
+autowrap_mode = 3
+
+[node name="KeypadPanel" type="PanelContainer" parent="HUD"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -56.0
+offset_top = -66.0
+offset_right = 56.0
+offset_bottom = 66.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="HUD/KeypadPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 6
+
+[node name="VBox" type="VBoxContainer" parent="HUD/KeypadPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="CodeDisplay" type="Label" parent="HUD/KeypadPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "___"
+horizontal_alignment = 1
+
+[node name="Grid" type="GridContainer" parent="HUD/KeypadPanel/Margin/VBox"]
+layout_mode = 2
+columns = 3
+
+[node name="Btn1" type="Button" parent="HUD/KeypadPanel/Margin/VBox/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 8
+text = "1"
+
+[node name="Btn2" type="Button" parent="HUD/KeypadPanel/Margin/VBox/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 8
+text = "2"
+
+[node name="Btn3" type="Button" parent="HUD/KeypadPanel/Margin/VBox/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 8
+text = "3"
+
+[node name="Btn4" type="Button" parent="HUD/KeypadPanel/Margin/VBox/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 8
+text = "4"
+
+[node name="Btn5" type="Button" parent="HUD/KeypadPanel/Margin/VBox/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 8
+text = "5"
+
+[node name="Btn6" type="Button" parent="HUD/KeypadPanel/Margin/VBox/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 8
+text = "6"
+
+[node name="Btn7" type="Button" parent="HUD/KeypadPanel/Margin/VBox/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 8
+text = "7"
+
+[node name="Btn8" type="Button" parent="HUD/KeypadPanel/Margin/VBox/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 8
+text = "8"
+
+[node name="Btn9" type="Button" parent="HUD/KeypadPanel/Margin/VBox/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 8
+text = "9"
+
+[node name="BtnClear" type="Button" parent="HUD/KeypadPanel/Margin/VBox/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 8
+text = "C"
+
+[node name="Btn0" type="Button" parent="HUD/KeypadPanel/Margin/VBox/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 8
+text = "0"
+
+[node name="BtnOk" type="Button" parent="HUD/KeypadPanel/Margin/VBox/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 8
+text = "OK"
+
+[node name="CloseBtn" type="Button" parent="HUD/KeypadPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+text = "Đóng"
+
+[node name="EndingPanel" type="ColorRect" parent="HUD"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.01, 0.03, 0.92)
+
+[node name="VBox" type="VBoxContainer" parent="HUD/EndingPanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -120.0
+offset_top = -42.0
+offset_right = 120.0
+offset_bottom = 42.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="HUD/EndingPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.22, 0.22, 1)
+theme_override_font_sizes/font_size = 12
+text = "HOÀN THÀNH CHƯƠNG 1"
+horizontal_alignment = 1
+
+[node name="Desc" type="Label" parent="HUD/EndingPanel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+text = "Bạn đã mở được cửa Phòng 404... nhưng bên ngoài hành lang tối đen có tiếng bước chân đang tiến lại gần."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="RestartBtn" type="Button" parent="HUD/EndingPanel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+text = "Chơi lại"
