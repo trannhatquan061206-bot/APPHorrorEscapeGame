@@ -64,9 +64,12 @@ jobs:
             exit 1
           fi
 
-          godot --headless --path "$GAME_DIR" --import || true
-          godot --headless --path "$GAME_DIR" --export-debug "Android" "$GITHUB_WORKSPACE/Phong404.apk"
+                    sed -i "s|keystore/debug=\"\"|keystore/debug=\"$HOME/debug.keystore\"|g" "$GAME_DIR/export_presets.cfg"
+          sed -i 's|keystore/debug_user=""|keystore/debug_user="androiddebugkey"|g' "$GAME_DIR/export_presets.cfg"
+          sed -i 's|keystore/debug_password=""|keystore/debug_password="android"|g' "$GAME_DIR/export_presets.cfg"
 
+          godot --headless --path "$GAME_DIR" --import || true
+          godot --headless --verbose --path "$GAME_DIR" --export-debug "Android" "$GITHUB_WORKSPACE/Phong404.apk"
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
